@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090d">
+    <title>Ruang Tengah Malam — Kisah Horor terseram</title>
+    <!-- Ikon tab browser -->
+    <link rel="icon" type="image/png" href="45a1d2d3-0bb3-430f-a4a5-adf523480dd4.png">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+    :root{--bg:#08090d;--panel:#11131a;--muted:#9b9daa;--red:#b51f2b;--line:#292b35;--white:#f4f1ec}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:transparent;color:var(--white);font-family:'DM Sans',sans-serif}
+    #bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 0%,#45101888,transparent 55%),linear-gradient(#08090dcc,#08090de8)}
+    body>*{position:relative;z-index:1}
+    
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto;padding:0 24px;border-bottom:1px solid #ffffff12}
+    .logo{font-family:'Bungee',cursive;letter-spacing:1px;font-size:15px}.logo span{color:#d33a45}
+    nav a{color:#c9c7cc;text-decoration:none;margin-left:25px;font-size:13px}nav a:hover{color:#fff}
+    .hero{min-height:570px;display:grid;place-items:center;text-align:center;padding:80px 20px 90px;position:relative}
+    .eyebrow{color:#e0525b;letter-spacing:5px;text-transform:uppercase;font-size:11px;font-weight:600}
+     h1{font:600 clamp(36px,7vw,70px)/1.1 'Bungee',cursive;margin:22px 0 18px;text-shadow:0 8px 40px #000; color: #ffb6c1;}
+    .hero p{max-width:580px;color:#c0bec6;line-height:1.8;margin:0 auto 30px}
+    .btn{display:inline-block;background:#a51d29;color:white;padding:14px 25px;text-decoration:none;border:1px solid #d34a54;letter-spacing:1px;font-size:12px;text-transform:uppercase;transition:.2s;cursor:pointer}.btn:hover{background:#d12b38;transform:translateY(-2px)}
+    .container{max-width:1160px;margin:auto;padding:0 24px 90px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 25px}.section-head h2{font:600 27px Cinzel,serif;margin:8px 0}.section-head p{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .story{background:linear-gradient(145deg,#171922,#0e1016);border:1px solid var(--line);overflow:hidden;transition:.25s;cursor:pointer}
+    .cover{height:190px;position:relative;background-size:cover;background-position:center}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e1016,transparent 70%)}
+    .tag{position:absolute;z-index:1;top:14px;left:14px;background:#941e29;padding:6px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+    .story-body{padding:19px}.story h3 { font: 600 19px 'Bungee', cursive; margin: 0 0 10px;}.story p{color:#a9a9b4;font-size:13px;line-height:1.7;margin:0 0 17px}.read{color:#e35b64;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:600}
+    .feature{display:grid;grid-template-columns:1fr 1fr;background:#11131a;border:1px solid var(--line);margin-top:60px;min-height:300px}.feature-img{background:url('700c884b1d02a5163aaa35ba5356071e.jpg') center/cover;min-height:260px}.feature-copy{padding:38px;align-self:center}.feature-copy h2{font:600 28px Cinzel,serif}.feature-copy p{color:#b0afba;line-height:1.8;font-size:14px}
+    footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#777985;font-size:12px;letter-spacing:1px}
+    .modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;padding:25px;overflow:auto}.modal.open{display:block}.reader{max-width:760px;margin:35px auto;background:#11131a;border:1px solid #39313a;padding:clamp(22px,5vw,48px);position:relative}.close{position:absolute;right:18px;top:14px;background:none;border:0;color:#ddd;font-size:28px;cursor:pointer}.reader h2{font:600 30px Cinzel,serif;margin:25px 0}.reader .story-text{white-space:pre-line;color:#d0ced5;line-height:2;font-size:15px}.reader .small{color:#d0525c;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+    @media(max-width:760px){nav{height:auto;padding:20px;align-items:flex-start;gap:15px;flex-direction:column}nav a{margin:0 16px 0 0}.grid{grid-template-columns:1fr}.cover{height:210px}.feature{grid-template-columns:1fr}.feature-img{min-height:210px}.section-head{display:block}}
+
+    /* --- EFEK GERAK --- */
+    @keyframes melayang {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+    .story {
+        animation: melayang 4s ease-in-out infinite;
+    }
+    .story:hover {
+        transform: translateY(-12px) scale(1.02);
+        animation: none;
+    }
+
+    @keyframes denyut {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(165, 29, 41, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(165, 29, 41, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(165, 29, 41, 0); }
+    }
+    .btn {
+        animation: denyut 2s infinite;
+    }
+    </style>
+</head>
+<body>
+<video id="bg-video" autoplay muted loop playsinline preload="auto">
+    <source src="background-horor.mp4" type="video/mp4">
+</video>
+
+<nav>
+    <div class="logo">RUANG <span>TENGAH MALAM</span></div>
+    <div>
+        <a href="#beranda">Beranda</a>
+        <a href="#cerita">Kumpulan Cerita</a>
+        <a href="#tentang">Tentang</a>
+    </div>
+</nav>
+
+<header class="hero" id="beranda">
+    <div>
+        <div class="eyebrow">SHE IS ALWAYS BEAUTIFUL</div>
+        <h1>MATA NYA INDAH<br>DAN SELALU CANTIK TERUS.</h1>
+        <p>"Jika suatu hari aku harus memilih antara seribu kebahagiaan, aku akan tetap memilih satu hal yang sama: menghabiskan waktu bersamamu."</p>
+        <a class="btn" href="#cerita">tombol dunia ku</a>
+    </div>
+</header>
+
+<main class="container" id="cerita">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">my memories with my world</div>
+            <h2>kisah kita</h2>
+        </div>
+        <p>Kisah pilihan untuk menemani malammu.</p>
+    </div>
+    
+   <div class="grid">
+        <article class="story" onclick="openStory(0)">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80')"><span class="tag">Misteri</span></div>
+            <div class="story-body">
+                <h3>Ketukan dari Kamar Kosong</h3>
+                <p>Setiap pukul 02.13, selalu ada tiga ketukan dari kamar yang sudah lama disegel.</p>
+                <span class="read">Baca cerita →</span>
+            </div>
+        </article>
+        
+        <article class="story" onclick="openStory(1)">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80')"><span class="tag">Hutan terlarang</span></div>
+            <div class="story-body">
+                <h3>Jangan Menoleh di Hutan</h3>
+                <p>Suara ibunya memanggil dari belakang, padahal ia tahu ibunya sudah tiada.</p>
+                <span class="read">Baca cerita →</span>
+            </div>
+        </article>
+        
+        <article class="story" onclick="openStory(2)">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80')"><span class="tag">Rumah tua</span></div>
+            <div class="story-body">
+                <h3>Penghuni di Lantai Dua</h3>
+                <p>Rumah itu hanya punya satu lantai. Lalu siapa yang berjalan di atas plafon?</p>
+                <span class="read">Baca cerita →</span>
+            </div>
+        </article>
+
+        <article class="story" onclick="openStory(3)">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1505635552518-3448ff116af3?auto=format&fit=crop&w=800&q=80')"><span class="tag">Urban legend</span></div>
+            <div class="story-body">
+                <h3>Kereta Terakhir Pukul 00.00</h3>
+                <p>Semua penumpang turun di stasiun terakhir, kecuali satu sosok di ujung gerbong.</p>
+                <span class="read">Baca cerita →</span>
+            </div>
+        </article>
+
+        <article class="story" onclick="openStory(4)">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80')"><span class="tag">Cermin</span></div>
+            <div class="story-body">
+                <h3>Bayangan di Balik Kaca</h3>
+                <p>Saat lampu kamar dimatikan, pantulan di cermin bergerak setengah detik lebih lambat.</p>
+                <span class="read">Baca cerita →</span>
+            </div>
+        </article>
+
+        <article class="story" onclick="openStory(5)">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80')"><span class="tag">Arsip lama</span></div>
+            <div class="story-body">
+                <h3>Halaman Terakhir Buku Tua</h3>
+                <p>Nama-nama yang tertulis di halaman terakhir adalah orang-orang yang baru saja menghilang.</p>
+                <span class="read">Baca cerita →</span>
+            </div>
+        </article>
+    </div>
+	
+    <section class="feature" id="tentang">
+        <div class="feature-img"></div>
+        <div class="feature-copy">
+            <div class="eyebrow">Selamat datang</div>
+            <h2>Berani membaca sampai akhir?</h2>
+            <p>Ruang Tengah Malam adalah tempat berkumpulnya cerita misteri, urban legend, dan kisah-kisah menyeramkan. Matikan lampu, pasang headphone, dan nikmati setiap cerita… kalau berani.</p>
+            <a class="btn" href="#cerita">Pilih kisahmu</a>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 RUANG TENGAH MALAM · CERITA FIKSI UNTUK HIBURAN</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeStory()">
+    <div class="reader">
+        <button class="close" onclick="closeStory()">×</button>
+        <div class="small">Arsip tengah malam</div>
+        <h2 id="storyTitle"></h2>
+        <div class="story-text" id="storyText"></div>
+    </div>
+</div>
+
+<script>
+const stories = [
+    {
+        title: "Ketukan dari Kamar Kosong",
+        text: `Malam pertama bekerja sebagai penjaga kos, Raka diberi satu pesan oleh pemiliknya: jangan pernah membuka kamar nomor 13.\n\n“Kamar itu kosong sejak tiga tahun lalu,” kata pemilik kos. “Kalau mendengar ketukan, pura-pura tidak dengar.”\n\nPukul 02.13, saat hujan memukul jendela, terdengar tiga ketukan dari ujung lorong.\n\nTok… tok… tok…\n\nRaka menahan napas. Ia ingat pesan itu. Namun ketukan kembali terdengar, kali ini disertai suara perempuan.\n\n“Mas… tolong bukakan. Saya kedinginan.”\n\nRaka mendekat. Dari celah bawah pintu, terlihat bayangan kaki berdiri menghadap ke arahnya. Ia mundur perlahan.\n\nPonselnya bergetar. Pesan dari pemilik kos masuk: “Raka, saya lupa bilang. Kunci kamar 13 ada di meja kamu. Jangan sampai terbuka.”\n\nRaka menoleh ke meja. Kunci itu memang ada di sana.\n\nLalu terdengar suara dari belakangnya, tepat di dekat telinga.\n\n“Terima kasih sudah membukakan pintu.”`
+    },
+    {
+        title: "Jangan Menoleh di Hutan",
+        text: `Dimas tersesat saat pulang melewati jalan hutan. Kabut turun begitu tebal hingga lampu motornya hanya menerangi beberapa meter ke depan.\n\nDari kejauhan terdengar suara ibunya.\n\n“Dimas… sini, Nak.”\n\nIa mengerem. Ibunya sudah meninggal dua tahun lalu. Ia mencoba meyakinkan diri bahwa itu hanya suara angin.\n\nSuara itu terdengar lagi, kini tepat dari belakang.\n\n“Jangan tinggalkan Ibu sendirian.”\n\nDimas teringat cerita warga: jika mendengar seseorang memanggil nama di hutan pada malam hari, jangan pernah menoleh.\n\nIa memutar gas. Motor melaju, tetapi suara langkah berlari mengikutinya.\n\n“Dimas! Ibu tahu kamu dengar!”\n\nAkhirnya ia sampai di jalan besar. Napasnya terengah. Ia melihat spion.\n\nDi jok belakang, seseorang duduk dengan rambut panjang menutupi wajah.\n\nDan suara itu berbisik, “Sekarang boleh menoleh.”`
+    },
+    {
+        title: "Penghuni di Lantai Dua",
+        text: `Rumah kontrakan baru milik Nita terasa nyaman, kecuali satu hal: setiap malam selalu ada suara langkah kaki dari atas plafon.\n\nIa bertanya kepada pemilik rumah. “Rumah ini cuma satu lantai, kan?”\n\nPemiliknya terdiam lama sebelum menjawab, “Iya. Jangan hiraukan suara itu.”\n\nMalam berikutnya, langkah itu kembali terdengar. Pelan, berpindah dari kamar ke ruang tamu.\n\nDuk… duk… duk…\n\nNita merekam suara tersebut dan mengirimkannya kepada pemilik rumah. Balasannya datang seketika: “Kamu sedang di rumah sekarang?”\n\n“Iya. Kenapa?”\n\n“Keluar sekarang. Saya sedang berdiri di depan rumahmu.”\n\nNita membeku. Dari atas plafon terdengar suara benda diseret. Lalu sebuah suara berbisik melalui ventilasi.\n\n“Jangan keluar, Nita. Dia bukan pemilik rumah.”\n\nGagang pintu depan mulai bergerak dari luar.`
+    },
+    {
+        title: "Kereta Terakhir Pukul 00.00",
+        text: `Jarum jam menunjuk tepat pukul 00.00 saat pintu kereta otomatis menutup.\n\nDi dalam gerbong hanya tersisa Bima dan seorang penumpang yang duduk membelakangi jendela.\n\n“Stasiun berikutnya adalah Stasiun Terakhir,” suara pengumuman terdengar pelan.\n\nKetika kereta berhenti, lampu di dalam gerbong berkedip beberapa kali sebelum padam total.\n\nSaat lampu menyala kembali, penumpang di depan Bima sudah tidak ada—hanya tertinggal bekas telapak tangan basah di kaca jendela.`
+    },
+    {
+        title: "Bayangan di Balik Kaca",
+        text: `Tara selalu mematikan lampu meja sebelum tidur, tetapi cermin lemari di sudut kamar memantulkan cahaya redup dari lampu jalan.\n\nSuatu malam, ia mengangkat tangan kanan untuk mematikan alarm. Di dalam cermin, bayangannya juga mengangkat tangan.\n\nNamun setelah Tara menurunkan tangannya, bayangan itu masih terangkat sebentar sebelum perlahan turun.\n\nTara menatap lekat-lekat. Wajah di dalam cermin tersenyum lebar, padahal Tara sama sekali tidak tersenyum.\n\n“Kamu baru sadar?” bisik suara yang terasa bergema dari dalam kaca.`
+    },
+    {
+        title: "Halaman Terakhir Buku Tua",
+        text: `Di lemari kayu ruang arsip, Dika menemukan buku catatan bersampul kulit gelap tanpa judul.\n\nHalaman demi halaman berisi daftar nama lengkap dengan tanggal di sebelahnya.\n\nAnehnya, dua nama pertama sudah diberi garis merah—dan keduanya adalah warga desa yang dikabarkan hilang bulan lalu.\n\nDengan tangan gemetar, Dika membalik ke baris paling bawah. Di sana tertulis namanya sendiri dengan tanggal malam ini.\n\nLampu ruangan tiba-tiba mati, dan terdengar suara halaman buku yang dibalik sendiri di kegelapan.`
+    }
+];
+
+function openStory(i) {
+    document.getElementById('storyTitle').textContent = stories[i].title;
+    document.getElementById('storyText').textContent = stories[i].text;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeStory() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeStory();
+});
+</script>
+</body>
+</html>

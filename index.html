@@ -1,217 +1,332 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#08090d">
-    <title>CINTAH ITU  — SANGAT LAH INDAH/title>
-    <!-- Ikon tab browser -->
-    <link rel="icon" type="image/png" href="45a1d2d3-0bb3-430f-a4a5-adf523480dd4.png">
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
-    :root{--bg:#08090d;--panel:#11131a;--muted:#9b9daa;--red:#b51f2b;--line:#292b35;--white:#f4f1ec}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:transparent;color:var(--white);font-family:'DM Sans',sans-serif}
-    #bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 0%,#45101888,transparent 55%),linear-gradient(#08090dcc,#08090de8)}
-    body>*{position:relative;z-index:1}
-    
-    nav{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto;padding:0 24px;border-bottom:1px solid #ffffff12}
-    .logo{font-family:'Bungee',cursive;letter-spacing:1px;font-size:15px}.logo span{color:#d33a45}
-    nav a{color:#c9c7cc;text-decoration:none;margin-left:25px;font-size:13px}nav a:hover{color:#fff}
-    .hero{min-height:570px;display:grid;place-items:center;text-align:center;padding:80px 20px 90px;position:relative}
-    .eyebrow{color:#e0525b;letter-spacing:5px;text-transform:uppercase;font-size:11px;font-weight:600}
-     h1{font:600 clamp(36px,7vw,70px)/1.1 'Bungee',cursive;margin:22px 0 18px;text-shadow:0 8px 40px #000; color: #ffb6c1;}
-    .hero p{max-width:580px;color:#c0bec6;line-height:1.8;margin:0 auto 30px}
-    .btn{display:inline-block;background:#a51d29;color:white;padding:14px 25px;text-decoration:none;border:1px solid #d34a54;letter-spacing:1px;font-size:12px;text-transform:uppercase;transition:.2s;cursor:pointer}.btn:hover{background:#d12b38;transform:translateY(-2px)}
-    .container{max-width:1160px;margin:auto;padding:0 24px 90px}
-    .section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 25px}.section-head h2{font:600 27px Cinzel,serif;margin:8px 0}.section-head p{color:var(--muted);font-size:13px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .story{background:linear-gradient(145deg,#171922,#0e1016);border:1px solid var(--line);overflow:hidden;transition:.25s;cursor:pointer}
-    .cover{height:190px;position:relative;background-size:cover;background-position:center}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e1016,transparent 70%)}
-    .tag{position:absolute;z-index:1;top:14px;left:14px;background:#941e29;padding:6px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
-    .story-body{padding:19px}.story h3 { font: 600 19px 'Bungee', cursive; margin: 0 0 10px;}.story p{color:#a9a9b4;font-size:13px;line-height:1.7;margin:0 0 17px}.read{color:#e35b64;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:600}
-    .feature{display:grid;grid-template-columns:1fr 1fr;background:#11131a;border:1px solid var(--line);margin-top:60px;min-height:300px}.feature-img{background:url('700c884b1d02a5163aaa35ba5356071e.jpg') center/cover;min-height:260px}.feature-copy{padding:38px;align-self:center}.feature-copy h2{font:600 28px Cinzel,serif}.feature-copy p{color:#b0afba;line-height:1.8;font-size:14px}
-    footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:#777985;font-size:12px;letter-spacing:1px}
-    .modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;padding:25px;overflow:auto}.modal.open{display:block}.reader{max-width:760px;margin:35px auto;background:#11131a;border:1px solid #39313a;padding:clamp(22px,5vw,48px);position:relative}.close{position:absolute;right:18px;top:14px;background:none;border:0;color:#ddd;font-size:28px;cursor:pointer}.reader h2{font:600 30px Cinzel,serif;margin:25px 0}.reader .story-text{white-space:pre-line;color:#d0ced5;line-height:2;font-size:15px}.reader .small{color:#d0525c;font-size:10px;letter-spacing:3px;text-transform:uppercase}
-    @media(max-width:760px){nav{height:auto;padding:20px;align-items:flex-start;gap:15px;flex-direction:column}nav a{margin:0 16px 0 0}.grid{grid-template-columns:1fr}.cover{height:210px}.feature{grid-template-columns:1fr}.feature-img{min-height:210px}.section-head{display:block}}
-
-    /* --- EFEK GERAK --- */
-    @keyframes melayang {
-        0% { transform: translateY(0px); }
-        50% { transform: translateY(-8px); }
-        100% { transform: translateY(0px); }
-    }
-    .story {
-        animation: melayang 4s ease-in-out infinite;
-    }
-    .story:hover {
-        transform: translateY(-12px) scale(1.02);
-        animation: none;
-    }
-
-    @keyframes denyut {
-        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(165, 29, 41, 0.7); }
-        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(165, 29, 41, 0); }
-        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(165, 29, 41, 0); }
-    }
-    .btn {
-        animation: denyut 2s infinite;
-    }
-    </style>
+  <link rel="icon" type="https://i.imageupload.app/497023866a8e805eee59.jpeg" href="https://i.imageupload.app/497023866a8e805eee59.jpeg">
+  <link rel="shortcut icon" href="https://i.imageupload.app/497023866a8e805eee59.jpeg" type="https://i.imageupload.app/497023866a8e805eee59.jpeg>
 </head>
-<body>
-<video id="bg-video" autoplay muted loop playsinline preload="auto">
-    <source src="background-horor.mp4" type="video/mp4">
-</video>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYFinance - Catatan Keuangan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#000000;color:#e5e7eb;min-height:100vh}
 
-<nav>
-    <div class="logo">RUANG <span>TENGAH MALAM</span></div>
-    <div>
-        <a href="#beranda">Beranda</a>
-        <a href="#cerita">Kumpulan Cerita</a>
-        <a href="#tentang">Tentang</a>
-    </div>
-</nav>
+/* Gaya Layar Masuk Sandi */
+#lockScreen{position:fixed;inset:0;background:linear-gradient(rgba(5,8,17,0.55),rgba(5,8,17,0.55)),url("https://i.imageupload.app/b0b146c1d55822fbd0a7.jpeg") center/cover no-repeat;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-box{width:100%;max-width:360px;background:linear-gradient(160deg,rgba(120,0,15,0.55),rgba(15,10,18,0.85));backdrop-filter:blur(10px);border:1px solid rgba(255,40,40,0.5);border-radius:14px;padding:26px;text-align:center;box-shadow:0 0 30px rgba(255,0,0,0.3),inset 0 1px 0 rgba(255,100,100,0.25)}
+.lock-box h3{font-size:22px;margin-bottom:8px;color:#ffffff}
+.lock-box p{font-size:13px;color:#94a3b8;margin-bottom:18px}
+.lock-box input{margin-bottom:12px;text-align:center;font-size:16px;letter-spacing:2px}
+.lock-box button{width:100%}
+.lock-error{color:#f87171;font-size:12px;min-height:18px;margin-bottom:10px}
+.app-locked{overflow:hidden}
+.app-locked #appContent{filter:blur(8px);pointer-events:none;user-select:none}
 
-<header class="hero" id="beranda">
+header{padding:22px 7%;background:#111b2e;border-bottom:1px solid #26344b;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:23px;font-weight:bold;color:#FF0000}.logo span{color:white}
+header small{color:#94a3b8}
+.header-right{display:flex;align-items:center;gap:10px}
+.container{max-width:1150px;margin:auto;padding:30px 20px}
+h2{font-size:34px;margin-bottom:8px;text-align:center}.subtitle{color:#94a3b8;font-size:15px;margin-bottom:25px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:30px}
+.card{background:#172338;padding:20px;border-radius:13px;border:1px solid #263850}
+.card p{color:#94a3b8;font-size:13px;margin-bottom:13px}.card h3{font-size:23px}
+.green{color:#FF0000}.red{color:#FF0000}.blue{color:#FF0000}.orange{color:#FF0000}
+.section{background:#172338;border:1px solid #263850;padding:22px;border-radius:13px;margin-bottom:22px}
+.section h3{margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.full-span{grid-column:1 / -1}
+.field-label{display:block;font-size:12px;color:#94a3b8;margin-bottom:6px}
+input,select{width:100%;padding:13px;background:#0b1425;border:1px solid #334155;border-radius:8px;color:white;outline:none}
+input[type="file"]{padding:10px;font-size:13px}
+input:focus,select:focus{border-color:#FF0000}
+
+/* Efek Tombol Saat Diarahkan & Ditekan */
+button{border:0;padding:12px 17px;border-radius:8px;cursor:pointer;font-weight:bold;transition:transform 0.15s ease,box-shadow 0.2s ease,filter 0.2s ease}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+button:active{transform:scale(0.94) translateY(0)}
+
+.primary{background:#FF0000;color:white}
+.primary:hover{box-shadow:0 6px 20px rgba(255,0,0,0.45)}
+.success{background:#15803d;color:white}
+.success:hover{box-shadow:0 4px 14px rgba(21,128,61,0.45)}
+.danger{background:#be123c;color:white}
+.danger:hover{box-shadow:0 4px 14px rgba(190,18,60,0.45)}
+.muted{background:#334155;color:white}
+
+.form-actions{margin-top:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{background:#26364d;color:#cbd5e1}
+.tabs button.active{background:#FF0000;color:white;box-shadow:0 4px 15px rgba(255,0,0,0.4)}
+
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:14px 12px;text-align:left;border-bottom:1px solid #334155;font-size:13px;vertical-align:middle}
+th{color:#94a3b8}.status{padding:6px 9px;border-radius:20px;font-size:11px}
+.paid{background:#14532d;color:#86efac}.unpaid{background:#713f12;color:#fde68a}
+.empty{text-align:center;padding:25px;color:#94a3b8}.table-wrap{overflow-x:auto}
+.small-btn{padding:7px 10px;font-size:11px;margin:2px}
+.bukti-thumb{width:46px;height:46px;object-fit:cover;border-radius:6px;border:1px solid #475569;cursor:pointer;vertical-align:middle;margin-right:6px}
+.no-bukti{color:#64748b;font-size:12px}
+
+/* Modal Lihat Bukti Transfer */
+#buktiModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:10000;align-items:center;justify-content:center;padding:20px}
+#buktiModal.open{display:flex}
+.modal-card{background:#172338;border:1px solid rgba(255,40,40,0.5);border-radius:14px;padding:20px;max-width:520px;width:100%;text-align:center;box-shadow:0 0 35px rgba(255,0,0,0.35)}
+.modal-card img{max-width:100%;max-height:70vh;border-radius:10px;margin:14px 0;border:1px solid #334155}
+.modal-judul{font-size:15px;font-weight:bold;color:#f8fafc}
+
+footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
+@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}.container{padding:20px 13px}header{padding:18px}.form-grid{grid-template-columns:1fr}.full-span{grid-column:auto}h2{font-size:26px}}
+@media(max-width:380px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="app-locked">
+
+<!-- Menu Masuk Sandi -->
+<div id="lockScreen">
+  <form class="lock-box" onsubmit="bukaAkses(event)">
+    <div class="logo" style="margin-bottom:10px">BY<span>FINANCE.</span></div>
+    <h3>Masukkan Sandi</h3>
+    <p>Akses catatan keuangan dikunci.</p>
+    <input id="inputSandi" type="password" placeholder="Ketik sandi..." autocomplete="current-password" required>
+    <div class="lock-error" id="pesanError"></div>
+    <button type="submit" class="primary">Masuk</button>
+  </form>
+</div>
+
+<!-- Modal Preview Bukti Transfer -->
+<div id="buktiModal" onclick="tutupModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-judul" id="judulBukti">Bukti Transfer</div>
+    <img id="gambarBuktiModal" src="" alt="Bukti Transfer">
     <div>
-        <div class="eyebrow">SHE IS ALWAYS BEAUTIFUL</div>
-        <h1>MATA NYA INDAH<br>DAN SELALU CANTIK TERUS.</h1>
-        <p>"Jika suatu hari aku harus memilih antara seribu kebahagiaan, aku akan tetap memilih satu hal yang sama: menghabiskan waktu bersamamu."</p>
-        <a class="btn" href="#cerita">tombol dunia ku</a>
+      <button type="button" class="muted small-btn" onclick="tutupModal()">Tutup</button>
     </div>
+  </div>
+</div>
+
+<div id="appContent">
+<header>
+  <div class="logo">BY<span>FINANCE.</span></div>
+  <div class="header-right">
+    <small>Catatan Keuangan DANA</small>
+    <button type="button" class="muted small-btn" onclick="kunciUlang()">Kunci</button>
+  </div>
 </header>
-
-<main class="container" id="cerita">
-    <div class="section-head">
-        <div>
-            <div class="eyebrow">my memories with my world</div>
-            <h2>kisah kita</h2>
-        </div>
-        <p>Kisah pilihan untuk menemani malammu.</p>
-    </div>
-    
-   <div class="grid">
-        <article class="story" onclick="openStory(0)">
-            <div class="cover" style="background-image:url('700c884b1d02a5163aaa35ba5356071e.jpg')"><span class="tag">Misteri</span></div>
-            <div class="story-body">
-                <h3>Ketukan dari Kamar Kosong</h3>
-                <p>Setiap pukul 02.13, selalu ada tiga ketukan dari kamar yang sudah lama disegel.</p>
-                <span class="read">Baca cerita →</span>
-            </div>
-        </article>
-        
-        <article class="story" onclick="openStory(1)">
-            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80')"><span class="tag">Hutan terlarang</span></div>
-            <div class="story-body">
-                <h3>Jangan Menoleh di Hutan</h3>
-                <p>Suara ibunya memanggil dari belakang, padahal ia tahu ibunya sudah tiada.</p>
-                <span class="read">Baca cerita →</span>
-            </div>
-        </article>
-        
-        <article class="story" onclick="openStory(2)">
-            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80')"><span class="tag">Rumah tua</span></div>
-            <div class="story-body">
-                <h3>Penghuni di Lantai Dua</h3>
-                <p>Rumah itu hanya punya satu lantai. Lalu siapa yang berjalan di atas plafon?</p>
-                <span class="read">Baca cerita →</span>
-            </div>
-        </article>
-
-        <article class="story" onclick="openStory(3)">
-            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1505635552518-3448ff116af3?auto=format&fit=crop&w=800&q=80')"><span class="tag">Urban legend</span></div>
-            <div class="story-body">
-                <h3>Kereta Terakhir Pukul 00.00</h3>
-                <p>Semua penumpang turun di stasiun terakhir, kecuali satu sosok di ujung gerbong.</p>
-                <span class="read">Baca cerita →</span>
-            </div>
-        </article>
-
-        <article class="story" onclick="openStory(4)">
-            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80')"><span class="tag">Cermin</span></div>
-            <div class="story-body">
-                <h3>Bayangan di Balik Kaca</h3>
-                <p>Saat lampu kamar dimatikan, pantulan di cermin bergerak setengah detik lebih lambat.</p>
-                <span class="read">Baca cerita →</span>
-            </div>
-        </article>
-
-        <article class="story" onclick="openStory(5)">
-            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80')"><span class="tag">Arsip lama</span></div>
-            <div class="story-body">
-                <h3>Halaman Terakhir Buku Tua</h3>
-                <p>Nama-nama yang tertulis di halaman terakhir adalah orang-orang yang baru saja menghilang.</p>
-                <span class="read">Baca cerita →</span>
-            </div>
-        </article>
-    </div>
-	
-    <section class="feature" id="tentang">
-        <div class="feature-img"></div>
-        <div class="feature-copy">
-            <div class="eyebrow">Selamat datang</div>
-            <h2>Berani membaca sampai akhir?</h2>
-            <p>Ruang Tengah Malam adalah tempat berkumpulnya cerita misteri, urban legend, dan kisah-kisah menyeramkan. Matikan lampu, pasang headphone, dan nikmati setiap cerita… kalau berani.</p>
-            <a class="btn" href="#cerita">Pilih kisahmu</a>
-        </div>
-    </section>
-</main>
-
-<footer>© 2026 RUANG TENGAH MALAM · CERITA FIKSI UNTUK HIBURAN</footer>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeStory()">
-    <div class="reader">
-        <button class="close" onclick="closeStory()">×</button>
-        <div class="small">Arsip tengah malam</div>
-        <h2 id="storyTitle"></h2>
-        <div class="story-text" id="storyText"></div>
-    </div>
+<div class="container">
+<h2>KEUANGAN DANA SAYA</h2>
+<p class="subtitle">SANTAI PASTI AMAN DONG.</p>
+<div class="cards">
+ <div class="card"><p>TOTAL SALDO</p><h3 class="blue" id="saldo">Rp0</h3></div>
+ <div class="card"><p>TOTAL PEMASUKAN</p><h3 class="green" id="masuk">Rp0</h3></div>
+ <div class="card"><p>TOTAL PENGELUARAN</p><h3 class="red" id="keluar">Rp0</h3></div>
+ <div class="card"><p>TAGIHAN YANG DI BAYAR</p><h3 class="orange" id="tagihan">Rp0</h3></div>
+</div>
+<div class="section">
+<h3>Tambah Catatan Keuangan</h3>
+<div class="form-grid">
+ <select id="jenis"><option value="masuk">Uang Masuk</option><option value="keluar">Uang Keluar</option></select>
+ <input id="nominal" type="text" inputmode="numeric" placeholder="Nominal (contoh: 500.000)">
+ <input id="keterangan" placeholder="Keterangan transaksi">
+ <input id="tanggal" type="date">
+ <div class="full-span">
+   <label class="field-label" for="buktiTransfer">Bukti Transfer / Struk (Opsional, format gambar)</label>
+   <input id="buktiTransfer" type="file" accept="image/*">
+ </div>
+</div>
+<div class="form-actions"><button type="button" class="primary" onclick="tambahTransaksi()">+ Simpan Transaksi</button></div>
+</div>
+<div class="section">
+<h3>Catat Tagihan</h3>
+<div class="form-grid">
+ <input id="namaTagihan" placeholder="Nama tagihan (contoh: Internet)">
+ <input id="jumlahTagihan" type="text" inputmode="numeric" placeholder="Jumlah tagihan (contoh: 250.000)">
+ <input id="jatuhTempo" type="date">
+ <select id="statusTagihan"><option value="Belum Dibayar">Belum Dibayar</option><option value="Sudah Dibayar">Sudah Dibayar</option></select>
+</div>
+<div class="form-actions"><button type="button" class="primary" onclick="tambahTagihan()">+ Simpan Tagihan</button></div>
+</div>
+<div class="section">
+<h3>Riwayat Keuangan</h3>
+<div class="tabs">
+ <button type="button" class="active" onclick="filterTransaksi('semua',this)">Semua</button>
+ <button type="button" onclick="filterTransaksi('masuk',this)">Pemasukan</button>
+ <button type="button" onclick="filterTransaksi('keluar',this)">Pengeluaran</button>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Nominal</th><th>Bukti</th><th>Aksi</th></tr></thead><tbody id="daftarTransaksi"></tbody></table></div>
+</div>
+<div class="section">
+<h3>Daftar Tagihan</h3>
+<div class="table-wrap"><table><thead><tr><th>Nama</th><th>Jatuh Tempo</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="daftarTagihan"></tbody></table></div>
+</div>
+</div>
+<footer>MYFINANCE © 2026 - Catatan Keuangan Pribadi</footer>
 </div>
 
 <script>
-const stories = [
-    {
-        title: "Ketukan dari Kamar Kosong",
-        text: `Malam pertama bekerja sebagai penjaga kos, Raka diberi satu pesan oleh pemiliknya: jangan pernah membuka kamar nomor 13.\n\n“Kamar itu kosong sejak tiga tahun lalu,” kata pemilik kos. “Kalau mendengar ketukan, pura-pura tidak dengar.”\n\nPukul 02.13, saat hujan memukul jendela, terdengar tiga ketukan dari ujung lorong.\n\nTok… tok… tok…\n\nRaka menahan napas. Ia ingat pesan itu. Namun ketukan kembali terdengar, kali ini disertai suara perempuan.\n\n“Mas… tolong bukakan. Saya kedinginan.”\n\nRaka mendekat. Dari celah bawah pintu, terlihat bayangan kaki berdiri menghadap ke arahnya. Ia mundur perlahan.\n\nPonselnya bergetar. Pesan dari pemilik kos masuk: “Raka, saya lupa bilang. Kunci kamar 13 ada di meja kamu. Jangan sampai terbuka.”\n\nRaka menoleh ke meja. Kunci itu memang ada di sana.\n\nLalu terdengar suara dari belakangnya, tepat di dekat telinga.\n\n“Terima kasih sudah membukakan pintu.”`
-    },
-    {
-        title: "Jangan Menoleh di Hutan",
-        text: `Dimas tersesat saat pulang melewati jalan hutan. Kabut turun begitu tebal hingga lampu motornya hanya menerangi beberapa meter ke depan.\n\nDari kejauhan terdengar suara ibunya.\n\n“Dimas… sini, Nak.”\n\nIa mengerem. Ibunya sudah meninggal dua tahun lalu. Ia mencoba meyakinkan diri bahwa itu hanya suara angin.\n\nSuara itu terdengar lagi, kini tepat dari belakang.\n\n“Jangan tinggalkan Ibu sendirian.”\n\nDimas teringat cerita warga: jika mendengar seseorang memanggil nama di hutan pada malam hari, jangan pernah menoleh.\n\nIa memutar gas. Motor melaju, tetapi suara langkah berlari mengikutinya.\n\n“Dimas! Ibu tahu kamu dengar!”\n\nAkhirnya ia sampai di jalan besar. Napasnya terengah. Ia melihat spion.\n\nDi jok belakang, seseorang duduk dengan rambut panjang menutupi wajah.\n\nDan suara itu berbisik, “Sekarang boleh menoleh.”`
-    },
-    {
-        title: "Penghuni di Lantai Dua",
-        text: `Rumah kontrakan baru milik Nita terasa nyaman, kecuali satu hal: setiap malam selalu ada suara langkah kaki dari atas plafon.\n\nIa bertanya kepada pemilik rumah. “Rumah ini cuma satu lantai, kan?”\n\nPemiliknya terdiam lama sebelum menjawab, “Iya. Jangan hiraukan suara itu.”\n\nMalam berikutnya, langkah itu kembali terdengar. Pelan, berpindah dari kamar ke ruang tamu.\n\nDuk… duk… duk…\n\nNita merekam suara tersebut dan mengirimkannya kepada pemilik rumah. Balasannya datang seketika: “Kamu sedang di rumah sekarang?”\n\n“Iya. Kenapa?”\n\n“Keluar sekarang. Saya sedang berdiri di depan rumahmu.”\n\nNita membeku. Dari atas plafon terdengar suara benda diseret. Lalu sebuah suara berbisik melalui ventilasi.\n\n“Jangan keluar, Nita. Dia bukan pemilik rumah.”\n\nGagang pintu depan mulai bergerak dari luar.`
-    },
-    {
-        title: "Kereta Terakhir Pukul 00.00",
-        text: `Jarum jam menunjuk tepat pukul 00.00 saat pintu kereta otomatis menutup.\n\nDi dalam gerbong hanya tersisa Bima dan seorang penumpang yang duduk membelakangi jendela.\n\n“Stasiun berikutnya adalah Stasiun Terakhir,” suara pengumuman terdengar pelan.\n\nKetika kereta berhenti, lampu di dalam gerbong berkedip beberapa kali sebelum padam total.\n\nSaat lampu menyala kembali, penumpang di depan Bima sudah tidak ada—hanya tertinggal bekas telapak tangan basah di kaca jendela.`
-    },
-    {
-        title: "Bayangan di Balik Kaca",
-        text: `Tara selalu mematikan lampu meja sebelum tidur, tetapi cermin lemari di sudut kamar memantulkan cahaya redup dari lampu jalan.\n\nSuatu malam, ia mengangkat tangan kanan untuk mematikan alarm. Di dalam cermin, bayangannya juga mengangkat tangan.\n\nNamun setelah Tara menurunkan tangannya, bayangan itu masih terangkat sebentar sebelum perlahan turun.\n\nTara menatap lekat-lekat. Wajah di dalam cermin tersenyum lebar, padahal Tara sama sekali tidak tersenyum.\n\n“Kamu baru sadar?” bisik suara yang terasa bergema dari dalam kaca.`
-    },
-    {
-        title: "Halaman Terakhir Buku Tua",
-        text: `Di lemari kayu ruang arsip, Dika menemukan buku catatan bersampul kulit gelap tanpa judul.\n\nHalaman demi halaman berisi daftar nama lengkap dengan tanggal di sebelahnya.\n\nAnehnya, dua nama pertama sudah diberi garis merah—dan keduanya adalah warga desa yang dikabarkan hilang bulan lalu.\n\nDengan tangan gemetar, Dika membalik ke baris paling bawah. Di sana tertulis namanya sendiri dengan tanggal malam ini.\n\nLampu ruangan tiba-tiba mati, dan terdengar suara halaman buku yang dibalik sendiri di kegelapan.`
-    }
-];
+const SANDI_BENAR = "bayuganteng"; // Ganti sandi sesuai keinginan Anda
+const KEY_SESI = "byfinance_unlocked";
 
-function openStory(i) {
-    document.getElementById('storyTitle').textContent = stories[i].title;
-    document.getElementById('storyText').textContent = stories[i].text;
-    document.getElementById('modal').classList.add('open');
-    document.body.style.overflow = 'hidden';
+function bukaAkses(e){
+  e.preventDefault();
+  const input = document.getElementById("inputSandi");
+  const errorEl = document.getElementById("pesanError");
+  if(input.value === SANDI_BENAR){
+    sessionStorage.setItem(KEY_SESI, "1");
+    errorEl.textContent = "";
+    input.value = "";
+    terapkanStatusKunci(false);
+  } else {
+    errorEl.textContent = "Sandi salah. Silakan coba lagi jangan bodoh kali.";
+    input.select();
+  }
 }
 
-function closeStory() {
-    document.getElementById('modal').classList.remove('open');
-    document.body.style.overflow = '';
+function kunciUlang(){
+  sessionStorage.removeItem(KEY_SESI);
+  terapkanStatusKunci(true);
 }
 
-document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeStory();
-});
+function terapkanStatusKunci(terkunci){
+  const lockScreen = document.getElementById("lockScreen");
+  if(terkunci){
+    document.body.classList.add("app-locked");
+    lockScreen.style.display = "flex";
+    setTimeout(() => document.getElementById("inputSandi").focus(), 50);
+  } else {
+    document.body.classList.remove("app-locked");
+    lockScreen.style.display = "none";
+  }
+}
+
+terapkanStatusKunci(sessionStorage.getItem(KEY_SESI) !== "1");
+
+let transaksi=JSON.parse(localStorage.getItem("transaksi"))||[];
+let tagihanData=JSON.parse(localStorage.getItem("tagihanData"))||[];
+let filterAktif="semua";
+
+function formatInputRibuan(el){
+ let angkaBersih=el.value.replace(/\D/g,"");
+ if(!angkaBersih){el.value="";return}
+ el.value=Number(angkaBersih).toLocaleString("id-ID")
+}
+function ambilAngkaMurni(nilai){return Number(String(nilai).replace(/\D/g,""))}
+
+document.getElementById("nominal").addEventListener("input",function(){formatInputRibuan(this)});
+document.getElementById("jumlahTagihan").addEventListener("input",function(){formatInputRibuan(this)});
+
+function prosesGambarBukti(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function(event){
+      const img = new Image();
+      img.onload = function(){
+        const maxLebar = 640;
+        let lebar = img.width;
+        let tinggi = img.height;
+        if(lebar > maxLebar){
+          tinggi = Math.round((tinggi * maxLebar) / lebar);
+          lebar = maxLebar;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = lebar;
+        canvas.height = tinggi;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, lebar, tinggi);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = reject;
+      img.src = event.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function rupiah(angka){return "Rp"+Number(angka).toLocaleString("id-ID")}
+function simpan(){
+  try{
+    localStorage.setItem("transaksi",JSON.stringify(transaksi));
+    localStorage.setItem("tagihanData",JSON.stringify(tagihanData));
+    render();
+  }catch(err){
+    alert("Penyimpanan browser penuh. Hapus beberapa transaksi lama atau bukti gambarnya.");
+  }
+}
+
+async function tambahTransaksi(){
+ let jenis=document.getElementById("jenis").value;
+ let nominal=ambilAngkaMurni(document.getElementById("nominal").value);
+ let ket=document.getElementById("keterangan").value.trim();
+ let tanggal=document.getElementById("tanggal").value;
+ let fileInput=document.getElementById("buktiTransfer");
+ if(!nominal||nominal<=0||!ket||!tanggal){alert("Lengkapi semua data transaksi!");return}
+
+ let bukti="";
+ if(fileInput.files && fileInput.files[0]){
+   try{
+     bukti = await prosesGambarBukti(fileInput.files[0]);
+   }catch(e){
+     alert("Gagal memproses gambar bukti transfer.");
+     return;
+   }
+ }
+
+ transaksi.unshift({id:Date.now(),jenis,nominal,ket,tanggal,bukti});
+ document.getElementById("nominal").value="";
+ document.getElementById("keterangan").value="";
+ fileInput.value="";
+ simpan();
+}
+
+function lihatBukti(id){
+  let item = transaksi.find(t => t.id === id);
+  if(!item || !item.bukti) return;
+  document.getElementById("judulBukti").textContent = `Bukti: ${item.ket} (${rupiah(item.nominal)})`;
+  document.getElementById("gambarBuktiModal").src = item.bukti;
+  document.getElementById("buktiModal").classList.add("open");
+}
+
+function tutupModal(){
+  document.getElementById("buktiModal").classList.remove("open");
+  document.getElementById("gambarBuktiModal").src = "";
+}
+
+function tambahTagihan(){
+ let nama=document.getElementById("namaTagihan").value.trim(),nominal=ambilAngkaMurni(document.getElementById("jumlahTagihan").value),tempo=document.getElementById("jatuhTempo").value,status=document.getElementById("statusTagihan").value;
+ if(!nama||nominal<=0||!tempo){alert("Lengkapi semua data tagihan!");return}
+ tagihanData.unshift({id:Date.now(),nama,nominal,tempo,status});
+ document.getElementById("namaTagihan").value="";document.getElementById("jumlahTagihan").value="";simpan()
+}
+function hapusTransaksi(id){if(confirm("Hapus transaksi ini?")){transaksi=transaksi.filter(t=>t.id!==id);simpan()}}
+function hapusTagihan(id){if(confirm("Hapus tagihan ini?")){tagihanData=tagihanData.filter(t=>t.id!==id);simpan()}}
+function ubahStatus(id){let t=tagihanData.find(t=>t.id===id);if(!t)return;t.status=t.status==="Sudah Dibayar"?"Belum Dibayar":"Sudah Dibayar";simpan()}
+function filterTransaksi(filter,tombol){filterAktif=filter;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));tombol.classList.add("active");renderTransaksi()}
+function render(){
+ let totalMasuk=transaksi.filter(t=>t.jenis==="masuk").reduce((a,t)=>a+t.nominal,0);
+ let totalKeluar=transaksi.filter(t=>t.jenis==="keluar").reduce((a,t)=>a+t.nominal,0);
+ let totalTagihan=tagihanData.filter(t=>t.status==="Belum Dibayar").reduce((a,t)=>a+t.nominal,0);
+ document.getElementById("masuk").textContent=rupiah(totalMasuk);
+ document.getElementById("keluar").textContent=rupiah(totalKeluar);
+ document.getElementById("saldo").textContent=rupiah(totalMasuk-totalKeluar);
+ document.getElementById("tagihan").textContent=rupiah(totalTagihan);
+ renderTransaksi();renderTagihan()
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderTransaksi(){
+ let data=transaksi.filter(t=>filterAktif==="semua"||t.jenis===filterAktif);
+ document.getElementById("daftarTransaksi").innerHTML=data.length?data.map(t=>{
+   let kolomBukti = t.bukti
+     ? `<img src="${t.bukti}" class="bukti-thumb" onclick="lihatBukti(${t.id})" alt="Bukti"><button type="button" class="muted small-btn" onclick="lihatBukti(${t.id})">Lihat</button>`
+     : `<span class="no-bukti">-</span>`;
+   return `<tr><td>${escapeHTML(t.tanggal)}</td><td>${escapeHTML(t.ket)}</td><td>${t.jenis==="masuk"?'<span class="green">Masuk</span>':'<span class="red">Keluar</span>'}</td><td>${rupiah(t.nominal)}</td><td>${kolomBukti}</td><td><button type="button" class="danger small-btn" onclick="hapusTransaksi(${t.id})">Hapus</button></td></tr>`;
+ }).join(""):'<tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr>'
+}
+function renderTagihan(){
+ document.getElementById("daftarTagihan").innerHTML=tagihanData.length?tagihanData.map(t=>`<tr><td>${escapeHTML(t.nama)}</td><td>${escapeHTML(t.tempo)}</td><td>${rupiah(t.nominal)}</td><td><span class="status ${t.status==="Sudah Dibayar"?"paid":"unpaid"}">${t.status}</span></td><td><button type="button" class="success small-btn" onclick="ubahStatus(${t.id})">Ubah Status</button><button type="button" class="danger small-btn" onclick="hapusTagihan(${t.id})">Hapus</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada tagihan.</td></tr>'
+}
+document.getElementById("tanggal").value=new Date().toISOString().slice(0,10);
+render();
 </script>
 </body>
 </html>
